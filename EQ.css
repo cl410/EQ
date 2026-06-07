@@ -1,0 +1,13 @@
+.eve-border {width: 335px; height: 215px; margin: auto; position: relative; border: 8px solid #E0E0E0; outline: 1px solid #CCC;}
+
+
+.eve-img {width: 320px; height: 200px; background:url(); margin-left: 0px} 
+
+
+.eve-blue {width: 320px; height: 200px; position: absolute; top: 0px;}
+
+
+.eve-quo1 {width: 320px; padding-left: 10px; padding-top: 143px; text-shadow: 1px 1px 1px #B3B3B3; font-family: "Bokor", system-ui; color: #4D445F; font-weight: 400; font-size: 40px; text-align: left; letter-spacing: 1px; word-spacing: -5px; text-transform: uppercase; line-height: 90%;}
+
+
+.eve-quo2 {width: 160px; padding-left: 12px; padding-top: 0px; text-shadow: 2px 2px 4px #000; font-family: "Archivo Narrow", sans-serif; color: #dcdcdc; font-weight: 700; font-size: 7px; text-align: justify; letter-spacing: 1px; word-spacing: 2px; text-transform: uppercase; line-height: 140%;}
