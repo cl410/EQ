@@ -322,7 +322,7 @@
   }
 
   .eq-folio-shell a.eq-door-card:hover .eq-star-mark {
-    transform: translateX(3px);
+    transform: translateX(0px);
     color: #ffe4e6;
   }
 
