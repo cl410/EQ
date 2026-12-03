@@ -770,6 +770,12 @@
     font-weight: 900;
     line-height: 1.35;
     flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  }
+
+  .eve-folio-shell a.eve-item-strip:hover .eve-star-mark {
+    transform: translateX(0px);
+    color: #ffe4e6;
   }
 
   .eve-item-body {
@@ -880,271 +886,277 @@
 
   /* RELACIONES */
 
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-  @keyframes eveRelCherrySwing {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(5deg); }
-  }
+@keyframes eveRelCherrySwing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
 
-  .eve-rel-shell,
-  .eve-rel-shell *,
-  .eve-rel-shell *::before,
-  .eve-rel-shell *::after {
-    box-sizing: border-box;
-  }
+.eve-rel-shell,
+.eve-rel-shell *,
+.eve-rel-shell *::before,
+.eve-rel-shell *::after {
+  box-sizing: border-box;
+}
 
+.eve-rel-shell {
+  --crimson: #e11d48;
+  --crimson-deep: #be123c;
+  --rose: #fb7185;
+  --rose-soft: #fda4af;
+  --bg-deep: #100c0e;
+  --bg-card: rgba(26, 18, 22, 0.94);
+  --text-main: #fff1f2;
+  --text-body: #e8d5d9;
+  --text-muted: #b89aa3;
+  --border-soft: rgba(251, 113, 133, 0.18);
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 22px 20px 18px;
+  background:
+    radial-gradient(circle at 92% 6%, rgba(225, 29, 72, 0.26), transparent 44%),
+    radial-gradient(circle at 6% 94%, rgba(159, 18, 57, 0.22), transparent 50%),
+    linear-gradient(160deg, #171013 0%, var(--bg-deep) 55%, #190e12 100%);
+  border: 1px solid rgba(251, 113, 133, 0.3);
+  border-radius: 22px;
+  font-family: var(--font-inter) !important;
+  color: var(--text-main);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7), 0 0 28px rgba(225, 29, 72, 0.1);
+}
+
+/* Cabecera */
+.eve-rel-header {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 0 2px 12px;
+}
+
+.eve-rel-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, var(--crimson-deep) 0%, var(--crimson) 50%, var(--rose) 82%, rgba(225, 29, 72, 0.14) 100%);
+  color: #f1f1f1;
+  padding: 7px 14px;
+  border-radius: 7px 22px 7px 22px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 1.9px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 16px rgba(225, 29, 72, 0.28);
+}
+
+.eve-rel-header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eve-rel-name {
+  font-family: var(--font-inter) !important;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.9px;
+  text-transform: uppercase;
+  color: #f1f1f1;
+  text-shadow: 0 2px 12px rgba(251, 113, 133, 0.3);
+}
+
+.eve-rel-name span {
+  color: var(--rose);
+}
+
+.eve-rel-sub {
+  display: inline-block;
+  margin-top: 11px;
+  padding-bottom: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  border-bottom: 1.5px solid rgba(251, 113, 133, 0.5);
+}
+
+.eve-rel-cherry-corner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.eve-rel-cherry-icon {
+  transform-origin: 22px 4px;
+  animation: eveRelCherrySwing 3.2s ease-in-out infinite;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(225, 29, 72, 0.45));
+}
+
+/* Tarjetas de relaciones */
+.eve-rel-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 13px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.eve-rel-strip.is-main {
+  background: rgba(225, 29, 72, 0.14);
+  border-color: rgba(251, 113, 133, 0.45);
+  box-shadow: 0 8px 22px rgba(225, 29, 72, 0.2);
+}
+
+.eve-rel-pod {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #27151b 0%, #130c0f 100%);
+  border: 1px solid rgba(251, 113, 133, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.eve-rel-pod img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  opacity: 0.95;
+  filter: contrast(1.04) saturate(1.08);
+}
+
+.eve-rel-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.eve-rel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.eve-rel-star {
+  display: inline-block;
+  color: var(--rose);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  margin-right: 7px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.eve-rel-strip:hover .eve-rel-star {
+  transform: translateX(0px);
+  color: #ffe4e6;
+}
+
+.eve-rel-title {
+  font-family: var(--font-inter) !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f1f1f1;
+  text-shadow: 0 1px 6px rgba(255, 241, 242, 0.12);
+}
+
+.eve-rel-strip p {
+  margin: 6px 0 0;
+  font-family: var(--font-inter) !important;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.eve-rel-tag {
+  font-family: var(--font-inter) !important;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.eve-rel-strip.is-main .eve-rel-tag {
+  color: var(--rose);
+}
+
+/* Pie */
+.eve-rel-footer {
+  margin-top: 18px;
+  padding: 13px 4px 2px;
+  border-top: 1px solid rgba(251, 113, 133, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eve-rel-footer span:last-child {
+  color: #963f52;
+}
+
+.eve-rel-shell .bja-credit-link {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.eve-rel-shell .bja-bolt-icon {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 520px) {
   .eve-rel-shell {
-    --crimson: #e11d48;
-    --crimson-deep: #be123c;
-    --rose: #fb7185;
-    --rose-soft: #fda4af;
-    --bg-deep: #100c0e;
-    --bg-card: rgba(26, 18, 22, 0.94);
-    --text-main: #fff1f2;
-    --text-body: #e8d5d9;
-    --text-muted: #b89aa3;
-    --border-soft: rgba(251, 113, 133, 0.18);
-    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 22px 20px 18px;
-    background:
-      radial-gradient(circle at 92% 6%, rgba(225, 29, 72, 0.26), transparent 44%),
-      radial-gradient(circle at 6% 94%, rgba(159, 18, 57, 0.22), transparent 50%),
-      linear-gradient(160deg, #171013 0%, var(--bg-deep) 55%, #190e12 100%);
-    border: 1px solid rgba(251, 113, 133, 0.3);
-    border-radius: 22px;
-    font-family: var(--font-inter) !important;
-    color: var(--text-main);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7), 0 0 28px rgba(225, 29, 72, 0.1);
-  }
-
-  /* Cabecera */
-  .eve-rel-header {
-    position: relative;
-    margin-bottom: 18px;
-    padding: 0 2px 12px;
-  }
-
-  .eve-rel-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(90deg, var(--crimson-deep) 0%, var(--crimson) 50%, var(--rose) 82%, rgba(225, 29, 72, 0.14) 100%);
-    color: #f1f1f1;
-    padding: 7px 14px;
-    border-radius: 7px 22px 7px 22px;
-    font-size: 8.5px;
-    font-weight: 800;
-    letter-spacing: 1.9px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-    box-shadow: 0 5px 16px rgba(225, 29, 72, 0.28);
-  }
-
-  .eve-rel-header-main {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    margin: 12px 10px;
+    padding: 16px 14px 14px;
+    border-radius: 18px;
   }
 
   .eve-rel-name {
-    font-family: var(--font-inter) !important;
-    font-size: 28px;
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.9px;
-    text-transform: uppercase;
-    color: #f1f1f1;
-    text-shadow: 0 2px 12px rgba(251, 113, 133, 0.3);
+    font-size: 24px;
   }
 
-  .eve-rel-name span {
-    color: var(--rose);
-  }
-
-  .eve-rel-sub {
-    display: inline-block;
-    margin-top: 11px;
-    padding-bottom: 6px;
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--rose-soft);
-    border-bottom: 1.5px solid rgba(251, 113, 133, 0.5);
-  }
-
-  .eve-rel-cherry-corner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 4px;
-    flex-shrink: 0;
-  }
-
-  .eve-rel-cherry-icon {
-    transform-origin: 22px 4px;
-    animation: eveRelCherrySwing 3.2s ease-in-out infinite;
-    display: block;
-    flex-shrink: 0;
-    filter: drop-shadow(0 4px 10px rgba(225, 29, 72, 0.45));
-  }
-
-  /* Tarjetas de relaciones */
   .eve-rel-strip {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--bg-card);
-    backdrop-filter: blur(6px);
-    border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 13px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  }
-
-  .eve-rel-strip.is-main {
-    background: rgba(225, 29, 72, 0.14);
-    border-color: rgba(251, 113, 133, 0.45);
-    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.2);
+    gap: 10px;
+    padding: 11px 12px;
   }
 
   .eve-rel-pod {
-    width: 78px;
-    height: 78px;
-    flex-shrink: 0;
-    border-radius: 11px;
-    background: linear-gradient(145deg, #27151b 0%, #130c0f 100%);
-    border: 1px solid rgba(251, 113, 133, 0.24);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    overflow: hidden;
+    width: 70px;
+    height: 70px;
   }
-
-  .eve-rel-pod img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-    display: block;
-    opacity: 0.95;
-    filter: contrast(1.04) saturate(1.08);
-  }
-
-  .eve-rel-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .eve-rel-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .eve-rel-star {
-    display: inline-block;
-    color: var(--rose);
-    font-size: 11px;
-    font-weight: 900;
-    line-height: 1;
-    margin-right: 7px;
-  }
-
-  .eve-rel-title {
-    font-family: var(--font-inter) !important;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: #f1f1f1;
-    text-shadow: 0 1px 6px rgba(255, 241, 242, 0.12);
-  }
-
-  .eve-rel-strip p {
-    margin: 6px 0 0;
-    font-family: var(--font-inter) !important;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.55;
-    color: var(--text-body);
-  }
-
-  .eve-rel-tag {
-    font-family: var(--font-inter) !important;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-
-  .eve-rel-strip.is-main .eve-rel-tag {
-    color: var(--rose);
-  }
-
-  /* Pie */
-  .eve-rel-footer {
-    margin-top: 18px;
-    padding: 13px 4px 2px;
-    border-top: 1px solid rgba(251, 113, 133, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .eve-rel-footer span:last-child {
-    color: #963f52;
-  }
-
-  .eve-rel-shell .bja-credit-link {
-    display: inline-flex;
-    align-items: center;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .eve-rel-shell .bja-bolt-icon {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    background-color: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
-
-  @media (max-width: 520px) {
-    .eve-rel-shell {
-      margin: 12px 10px;
-      padding: 16px 14px 14px;
-      border-radius: 18px;
-    }
-
-    .eve-rel-name {
-      font-size: 24px;
-    }
-
-    .eve-rel-strip {
-      gap: 10px;
-      padding: 11px 12px;
-    }
-
-    .eve-rel-pod {
-      width: 70px;
-      height: 70px;
-    }
-  }
+}
 
 
 
